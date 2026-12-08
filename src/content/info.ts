@@ -21,7 +21,7 @@ export interface InfoContent {
 export const info: InfoContent = {
   seo: {
     title: 'FAQ, Dao',
-    description: 'Everything about an evening at Dao: how the table works, food and wine, booking and paying, and getting to Sri Thanu on Koh Phangan.',
+    description: 'Everything about an evening at Dao: how the table works, food and wine, booking and paying, and getting to Thong Sala on Koh Phangan.',
   },
   title: 'FAQ',
   topics: [
@@ -29,7 +29,7 @@ export const info: InfoContent = {
       id: 'the-evening',
       title: 'The evening',
       items: [
-        { id: 'what-is-dao', question: 'What is Dao?', answer: 'A sixteen-seat chef’s table in Sri Thanu, Koh Phangan, led by Nir Mesika. One communal table, one arrival time, one fixed multi-course menu. Thai produce, Israeli and Moroccan cooking.' },
+        { id: 'what-is-dao', question: 'What is Dao?', answer: 'A sixteen-seat chef’s table in Thong Sala, Koh Phangan, led by Nir Mesika. One communal table, one arrival time, one fixed multi-course menu. Thai produce, Israeli and Moroccan cooking.' },
         { id: 'how-it-works', question: 'How does the evening work?', answer: `Everyone arrives at ${arrival} and sits together at the one table. Nir introduces the evening, then the courses are walked out one at a time. It lasts about three hours and nobody is hurried out.` },
         { id: 'alone', question: 'Can I come alone?', answer: 'Yes, and many do. Singles, pairs and groups sit together at the one table, and the seating is arranged so nobody is at an end by themselves.' },
         { id: 'strangers', question: 'Will I have to talk to strangers?', answer: 'You will be seated with people you have not met. The first fifteen minutes can be quiet. Then Nir comes out, introduces the evening, and the table stops being a room full of strangers. Nobody is made to perform.' },
@@ -40,8 +40,8 @@ export const info: InfoContent = {
       title: 'Food and wine',
       items: [
         { id: 'menu', question: 'Can I see the menu in advance?', answer: 'No. The menu is built from what the morning found, so it is fixed only on the day. The Evening page shows a menu from a past dinner so you know the shape of it; yours will be different.' },
-        { id: 'diet', question: 'What if I do not eat meat, or have an allergy?', answer: 'Say so in the note when you book: no meat, fish only, vegetarian, vegan or an allergy. We go over it with you on WhatsApp before the night and the menu is adapted per seat, so nothing needs saying at the table.' },
-        { id: 'wine', question: 'Is there wine, and can I skip it?', answer: 'One wine pairing is poured through the meal, four glasses or five. You can skip it. There is no cocktail bar and no wine list.' },
+        { id: 'diet', question: 'What if I do not eat meat, or have an allergy?', answer: 'Say so in the note when you book: no meat, fish only, vegetarian or an allergy. We go over it with you on WhatsApp before the night and the menu is adapted per seat, so nothing needs saying at the table.' },
+        { id: 'wine', question: 'Is there wine?', answer: 'We offer a curated wine pairing, as well as wine by the glass or bottle. Please note, we do not serve cocktails.' },
       ],
     },
     {
@@ -61,7 +61,7 @@ export const info: InfoContent = {
       id: 'getting-there',
       title: 'Getting there',
       items: [
-        { id: 'where', question: 'Where is Dao and how do I get there?', answer: 'In Sri Thanu, on the west coast of Koh Phangan, about ten minutes by scooter from Thong Sala. We send the exact pin on WhatsApp when your seats are confirmed.' },
+        { id: 'where', question: 'Where is Dao and how do I get there?', answer: 'In Thong Sala, Koh Phangan. We send the exact pin on WhatsApp when your seats are confirmed.' },
         { id: 'late', question: 'What happens if I am late?', answer: `The whole table is served at once, so the courses start together whether every seat is filled or not. If you are running late, message or call us and we will hold your plate for as long as we can.` },
       ],
     },

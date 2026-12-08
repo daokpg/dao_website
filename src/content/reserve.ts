@@ -89,7 +89,7 @@ export interface ReserveContent {
 export const reserve: ReserveContent = {
   seo: {
     title: 'Reserve, Dao',
-    description: 'Pick a night and take as many seats as you are. Sixteen seats at one table in Sri Thanu, Koh Phangan.',
+    description: 'Pick a night and take as many seats as you are. Sixteen seats at one table in Thong Sala, Koh Phangan.',
   },
   intro: 'Every night is a column. Each mark is a seat still open. Pick a night, then take as many as you are.',
   months: [

@@ -53,7 +53,7 @@ export const home: HomeContent = {
   },
   seo: {
     title: 'Dao, a sixteen-seat chef’s table on Koh Phangan',
-    description: 'One communal table, one arrival time, one fixed menu of Thai produce and Israeli and Moroccan cooking, led by Chef Nir Mesika in Sri Thanu, Koh Phangan.',
+    description: 'One communal table, one arrival time, one fixed menu of Thai produce and Israeli and Moroccan cooking, led by Chef Nir Mesika in Thong Sala, Koh Phangan.',
   },
   hero: {
     lines: ['Dinner as a journey,', 'a sixteen-seat chef’s table'],
@@ -117,7 +117,7 @@ export const home: HomeContent = {
   evening: {
     image: { src: '/assets/photos/set-table.jpg', alt: '', position: '55% 50%' },
     rows: [
-      { label: 'Arrival', text: 'Everyone arrives together. The door opens at half past seven.', figure: service.arrival, image: { src: '/assets/photos/facade.jpg', alt: '', position: '55% 50%' } },
+      { label: 'Arrival', text: 'Everyone arrives together. The door opens at half past eight.', figure: service.arrival, image: { src: '/assets/photos/facade.jpg', alt: '', position: '55% 50%' } },
       { label: 'Duration', text: 'Nobody is hurried out.', figure: '~3 h', image: { src: '/assets/photos/last-garnish.jpg', alt: '', position: '60% 50%' } },
       { label: 'Seats', text: 'One table. Singles, pairs and groups sit together.', figure: '16', image: { src: '/assets/photos/table-guests.jpg', alt: '', position: '40% 50%' } },
       { label: 'Menu', text: 'Tell us in the note when you book.', figure: 'Meat, fish or plant-based', image: { src: '/assets/photos/dish-slate.jpg', alt: '', position: '50% 50%' } },
@@ -131,7 +131,7 @@ export const home: HomeContent = {
   price: {
     note: 'Per guest, the full menu. Water and tea are included.',
     pairingLabels: { four: 'Wine pairing, four glasses', five: 'Wine pairing, five glasses' },
-    details: 'Nothing is paid at booking. For three guests or more, a card holds the seats and is only charged if you cancel on the day or do not come. No dress code, it is a warm island evening. Sri Thanu, west coast, ten minutes by scooter from Thong Sala; the exact pin comes on WhatsApp. Dietary needs are taken at booking, not at the table.',
+    details: 'Nothing is paid at booking. For three guests or more, a card holds the seats and is only charged if you cancel on the day or do not come. No dress code, it is a warm island evening. Thong Sala, Koh Phangan; the exact pin comes on WhatsApp. Dietary needs are taken at booking, not at the table.',
   },
   nir: {
     name: 'Nir Mesika',

@@ -42,10 +42,10 @@ export const story: StoryContent = {
   },
   morning: {
     image: { src: '/assets/photos/grower.jpg', alt: 'A grower with the morning’s basket', position: '50% 40%' },
-    caption: 'The gardens around Sri Thanu, before the heat.',
+    caption: 'The gardens around Thong Sala, before the heat.',
     heading: 'The morning decides the evening',
     paragraphs: [
-      'Fish comes off the boats at Chaloklum, greens from the gardens around Sri Thanu, fruit from the market in Thong Sala. Nir does the round himself and is back in the kitchen by noon: drying, fermenting, pickling, the slow work that gives the evening its depth. What is found decides what is cooked, so the menu moves with the week.',
+      'Fish comes off the boats at Chaloklum, greens from the gardens around Thong Sala, fruit from the town’s market. Nir does the round himself and is back in the kitchen by noon: drying, fermenting, pickling, the slow work that gives the evening its depth. What is found decides what is cooked, so the menu moves with the week.',
       'The cooking is Thai and Levantine. The Israeli and Moroccan dishes he grew up with, made from Thai produce with Thai suppliers. Nothing is flown in that can be found on the island.',
     ],
     detail: {
@@ -59,7 +59,7 @@ export const story: StoryContent = {
   },
   room: {
     heading: 'Made on the island',
-    text: 'Almost everything in the room was made on Koh Phangan or elsewhere in Thailand. The plates are thrown by a potter in Sri Thanu, each one slightly different. The one table was built on the island from a single tree, long enough for sixteen. The kitchen island was made by the same hands.',
+    text: 'Almost everything in the room was made on Koh Phangan or elsewhere in Thailand. The plates are thrown by a potter in Thong Sala, each one slightly different. The one table was built on the island from a single tree, long enough for sixteen. The kitchen island was made by the same hands.',
     image: { src: '/assets/photos/plates-laid.jpg', alt: 'The plates laid out before service', position: '50% 50%' },
     caption: 'The plates, before service.',
   },

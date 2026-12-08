@@ -11,7 +11,7 @@ export const restaurantLd = (site: SiteSettings) => ({
   name: site.name,
   url: absolute('/'),
   image: absolute(site.shareImage.src),
-  description: `A ${site.service.seats}-seat chef’s table on Koh Phangan led by Chef Nir Mesika. One communal table, one arrival time at ${site.service.arrival}, one fixed menu of Thai produce and Israeli and Moroccan cooking, wine pairing as the only drinks option.`,
+  description: `A ${site.service.seats}-seat chef’s table on Koh Phangan led by Chef Nir Mesika. One communal table, one arrival time at ${site.service.arrival}, one fixed menu of Thai produce and Israeli and Moroccan cooking, with a curated wine pairing and wine by the glass or bottle.`,
   servesCuisine: ['Thai', 'Levantine', 'Israeli', 'Moroccan'],
   priceRange: `${money(site.pricing.menu, site.pricing.currency)} per guest`,
   address: { '@type': 'PostalAddress', addressLocality: site.contact.area, addressRegion: 'Surat Thani', addressCountry: 'TH' },
