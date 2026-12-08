@@ -1,0 +1,23 @@
+{
+  "name": "dao-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/icons": "5.4.1",
+    "@sanity/vision": "6.27.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "sanity": "6.27.0",
+    "styled-components": "^6"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

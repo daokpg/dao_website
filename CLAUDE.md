@@ -56,7 +56,7 @@ src/
     chrome/         nav, menu, footer, loader, transition sheet (shared by every page)
     ui/             small shared pieces: Cta, MaskImage, PressLogo, Letters, FaqList
     home/ story/ evening/ reserve/ info/   the sections of each page (home/journey: the day section)
-  content/          ALL copy, images and numbers (see "Content" below)
+  content/          copy, images and numbers: what Sanity does not hold, and the starting values (see "Content" below)
   lib/              content getters, formatting, structured data, booking logic
   scripts/          all JavaScript (see "Motion" below)
   styles/
@@ -74,28 +74,40 @@ backend/            the booking backend (Apps Script) and its tests: node backen
 integrations/       build steps (the security headers)
 ```
 
-## Content (and Sanity, later)
+## Content (Sanity)
 
-Every piece of copy, every image and its crop, prices, dates and contact details live in
-`src/content/*.ts`, typed in `src/content/types.ts` and each page's interface. Components never
-hold copy. Pages read content only through `src/lib/content.ts` (`getHome()`, `getSite()`, …).
+What the restaurant can change lives in **Sanity** (project `ni545mbc`, dataset `production`):
+six fixed documents, `settings`, `home`, `story`, `evening`, `reserve` and `faq`, edited in the
+Studio (`studio/`). `npm run cms` (`scripts/cms-pull.mjs`) copies the published content into
+`src/content/cms.json` and its photographs into `public/assets/cms/`; it runs before every build
+and every `npm run dev`, and none of what it writes is committed. The whole picture, and how to
+add a field: **docs/cms.md**.
 
-Sanity is planned but not connected. When it is: define schemas matching these types, and turn
-each getter in `src/lib/content.ts` into a query returning the same shape. Nothing else changes.
-Prices are numbers (`site.pricing`) and are formatted with `money()`; booking sentences are
-templates with `{tokens}` filled by `fill()`. FAQ answers use the same price tokens (`{menu}`,
-`{noShowFee}`…), filled by `fillAnswers()` in `src/lib/faq.ts`.
+`src/lib/content.ts` lays that copy over the files in `src/content/*.ts` (typed in
+`src/content/types.ts` and each page's interface). So **a change to a sentence, a price or a
+photograph that Sanity holds is made in the Studio, never in `src/content`**: the file's value
+only shows where Sanity has none. The files keep what an editor never changes: the film, the
+words of the booking steps, the interface labels, the pages' addresses, the press logos, the
+no-show fee and `cardFrom` (they must match `backend/booking.gs`).
 
-Facts the copy repeats are written once and read from there: the arrival time and seats
-(`site.service`), prices (`site.pricing`), contact (`site.contact`), page addresses (`site.pages`,
-`pageHref('reserve')` in `src/lib/content.ts`). Helpers for the markup live in `src/lib/format.ts`
-(`money`, `fill`, `pad2`, `cropStyle`). Colours come from `styles/tokens/colors.css` (`--night`
-is the deepest ground); don't type hex values into components.
+Components never hold copy. Pages read content only through `src/lib/content.ts` (`getHome()`,
+`getSite()`, …). Prices are numbers (`site.pricing`) and are formatted with `money()`. Sentences
+may hold `{arrival}` and the price placeholders (`{menu}`, `{pairingFour}`, `{pairingFive}`,
+`{noShowFee}`, `{cake}`), filled in `src/lib/content.ts` from the settings; the Studio and the
+pull script both refuse any other word in braces. The booking's own sentences use other
+placeholders (`{date}`, `{seats}`…), filled in the browser by `fill()`.
 
-Questions are written once, in `src/content/info.ts` (by topic, each with an `id`); the home page
-shows a few of them picked by id (`infoQuestions([...])` in `home.ts`). With Sanity these become
-references. A page outside the menu goes in `site.unlisted` so the page transition can still name
-it (`components/chrome/TransitionSheet.astro`, `pageMeta()` in `core/transition.ts`).
+Facts the copy repeats are written once and read from there: the arrival time (`site.service`),
+prices (`site.pricing`), contact (`site.contact`), page addresses (`site.pages`,
+`pageHref('reserve')` in `src/lib/content.ts`). The hour written out in words ("half past
+eight") is a sentence like any other and is changed by hand. Helpers for the markup live in
+`src/lib/format.ts` (`money`, `fill`, `pad2`, `cropStyle`). Colours come from
+`styles/tokens/colors.css` (`--night` is the deepest ground); don't type hex values into components.
+
+Questions are written once, in the `faq` document (by topic); the home page shows the ones marked
+"Show on the home page", in that order. A page outside the menu goes in `site.unlisted` so the
+page transition can still name it (`components/chrome/TransitionSheet.astro`, `pageMeta()` in
+`core/transition.ts`).
 
 ## Motion architecture
 
@@ -160,9 +172,10 @@ anything JS creates at runtime (scoped rules never reach runtime-created nodes).
 ## Before launch (placeholders from the design phase)
 
 - **Fonts**: `public/fonts/SeasonMixTRIAL-*.otf` are trial cuts; replace with licensed woff2.
-- **Operational values** (prices, times, seat counts, deposit rule, availability, phone
-  `+66 00 000 0000`) were invented for design and are not client-confirmed.
-- **Photography** is a placeholder set.
+- **Operational values**: the arrival time, prices, phone and email are the client's, as on the
+  live site, and now live in Sanity. Seat counts and the no-show fee stay in the code.
+- **Photography**: the photographs are in Sanity; `public/assets/photos/` keeps the set the
+  project was seeded with.
 - **Press**: publications and years are real; any quote must be pulled verbatim.
 - **Booking**: without `PUBLIC_BOOKING_API`, "Request the seats" only shows the confirmation and
   the nights are placeholders (`src/content/reserve.ts`). Setting up the backend: docs/booking.md.

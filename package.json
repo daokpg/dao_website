@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "cms": "node scripts/cms-pull.mjs",
+    "dev": "npm run cms && astro dev",
+    "build": "npm run cms && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "photos": "node scripts/photo-variants.mjs"

@@ -1,8 +1,6 @@
 import type { Cta, Image, Seo } from './types';
 import { site } from './site';
 
-const { service } = site;
-
 export interface Course {
   name: string;
   /** Same for every table. */
@@ -57,7 +55,7 @@ export const evening: EveningContent = {
     description: 'One evening at Dao, from the door opening at half past eight to the last glass. Six to ten courses, one wine pairing, one table.',
   },
   hero: {
-    time: service.arrival,
+    time: '{arrival}',
     line: 'One evening, from the door opening to the last glass.',
     corner: 'Five nights a week, one seating',
   },
@@ -70,7 +68,7 @@ export const evening: EveningContent = {
     name: 'Arrival',
   },
   arrival: {
-    time: service.arrival,
+    time: '{arrival}',
     name: 'Arrival',
     lead: 'The door on the soi opens at half past eight. Sixteen names on sixteen cards, and the seat next to yours belongs to someone you have not met.',
     image: { src: '/assets/photos/door-dao.jpg', alt: 'The door on the soi', position: '50% 50%' },

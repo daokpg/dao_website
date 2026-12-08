@@ -177,11 +177,12 @@ function after(scope: HTMLElement) {
   const fading = [...moments, rail, clock];
   let dark = false;
   let shown = -1;
-  const DUSK_FROM = toMin('20:45'), DUSK_TO = toMin('21:15');
+  // the page goes dark between the second and the third word of the light (content: evening.rail.light)
+  const DUSK_FROM = toMin(light[1]?.from ?? '20:45'), DUSK_TO = toMin(light[2]?.from ?? '21:15');
   ScrollTrigger.create({
     trigger: scope.querySelector('[data-moments]'), start: 'top bottom', end: 'bottom top',
     onUpdate: () => {
-      // the light goes between 20:45 and 21:15 on the clock
+      // the light goes between those two times on the clock
       const p = clamp((mins - DUSK_FROM) / (DUSK_TO - DUSK_FROM)), t = p * p * (3 - 2 * p), k = inkT(t);
       const ground = bg(t);
       sheet.style.backgroundColor = ground;

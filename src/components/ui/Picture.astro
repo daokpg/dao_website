@@ -13,6 +13,8 @@ import type { HTMLAttributes } from 'astro/types';
 import type { Image } from '../../content/types';
 import { cropStyle } from '../../lib/format';
 import variants from '../../lib/photo-variants.json';
+// the same list for the photographs that come from Sanity, written by scripts/cms-pull.mjs
+import cmsVariants from '../../lib/cms-photos.json';
 
 interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'sizes' | 'style'> {
   image: Image;
@@ -23,7 +25,7 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'sizes' |
 
 const { image, sizes, defer = false, alt = image.alt, decoding = 'async', ...attrs } = Astro.props;
 
-const entry = (variants as Record<string, { width: number; webp: number[] }>)[image.src];
+const entry = ({ ...variants, ...cmsVariants } as Record<string, { width: number; webp: number[] }>)[image.src];
 const files = entry ? entry.webp.map((w) => `${image.src.replace(/\.jpe?g$/i, '')}-${w}.webp ${w}w`) : [];
 if (entry && !entry.webp.includes(entry.width)) files.push(`${image.src} ${entry.width}w`);
 const srcset = files.join(', ');

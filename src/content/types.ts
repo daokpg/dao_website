@@ -54,10 +54,12 @@ export interface PressOutlet {
 }
 
 export interface FaqItem {
-  /** Stable slug, so other pages can pick a question (the home page shows a few of the info page's). */
+  /** Stable slug: the question's anchor on the page. */
   id: string;
+  /** Also shown on the home page. */
+  onHome?: boolean;
   question: string;
-  /** May hold {tokens} for prices ({menu}, {pairingFour}, {pairingFive}, {noShowFee}, {cake}), filled from site.pricing. */
+  /** May hold {tokens} for prices and the hour ({menu}, {pairingFour}, {pairingFive}, {noShowFee}, {cake}, {arrival}), filled from the settings. */
   answer: string;
 }
 

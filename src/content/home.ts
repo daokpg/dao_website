@@ -1,8 +1,4 @@
 import type { Cta, FaqItem, Image, Seo } from './types';
-import { infoQuestions } from './info';
-import { site } from './site';
-
-const { service } = site;
 
 export interface HomeContent {
   seo: Seo;
@@ -39,7 +35,7 @@ export interface HomeContent {
   nir: { name: string; image: Image; text: string; cta: Cta };
   /** Names for the sections that show no heading, read only by screen readers (an sr-only h2). */
   sectionHeadings: { intro: string; day: string; evening: string; sharedTable: string; price: string };
-  /** A few of the info page's questions (picked by id, written once in info.ts), and the way to all of them. */
+  /** A few of the info page's questions (the ones marked `onHome`, written once in info.ts), and the way to all of them. */
   faq: { heading: string; items: FaqItem[]; more: Cta };
 }
 
@@ -57,7 +53,7 @@ export const home: HomeContent = {
   },
   hero: {
     lines: ['Dinner as a journey,', 'a sixteen-seat chef’s table'],
-    corner: `Five nights a week, one seating, ${service.arrival}`,
+    corner: 'Five nights a week, one seating, {arrival}',
     video: {
       mp4: '/assets/hero-720.mp4',
       hls: 'https://vz-4464ccc5-748.b-cdn.net/2cb65dcb-c4aa-4e56-b2ac-b8d95ed95d78/playlist.m3u8',
@@ -105,7 +101,7 @@ export const home: HomeContent = {
         ],
       },
       {
-        time: service.arrival, label: 'The table', text: 'One table, sixteen places, the candles lit. Everyone arrives at the same hour.',
+        time: '{arrival}', label: 'The table', text: 'One table, sixteen places, the candles lit. Everyone arrives at the same hour.',
         image: { src: '/assets/photos/set-table.jpg', alt: 'The long table set, candles lit', position: '55% 50%' },
         ribbon: [
           { src: '/assets/photos/set-table.jpg', alt: 'The long table set, candles lit', position: '55% 50%' },
@@ -117,7 +113,7 @@ export const home: HomeContent = {
   evening: {
     image: { src: '/assets/photos/set-table.jpg', alt: '', position: '55% 50%' },
     rows: [
-      { label: 'Arrival', text: 'Everyone arrives together. The door opens at half past eight.', figure: service.arrival, image: { src: '/assets/photos/facade.jpg', alt: '', position: '55% 50%' } },
+      { label: 'Arrival', text: 'Everyone arrives together. The door opens at half past eight.', figure: '{arrival}', image: { src: '/assets/photos/facade.jpg', alt: '', position: '55% 50%' } },
       { label: 'Duration', text: 'Nobody is hurried out.', figure: '~3 h', image: { src: '/assets/photos/last-garnish.jpg', alt: '', position: '60% 50%' } },
       { label: 'Seats', text: 'One table. Singles, pairs and groups sit together.', figure: '16', image: { src: '/assets/photos/table-guests.jpg', alt: '', position: '40% 50%' } },
       { label: 'Menu', text: 'Tell us in the note when you book.', figure: 'Meat, fish or plant-based', image: { src: '/assets/photos/dish-slate.jpg', alt: '', position: '50% 50%' } },
@@ -141,7 +137,8 @@ export const home: HomeContent = {
   },
   faq: {
     heading: 'Questions',
-    items: infoQuestions(['what-is-dao', 'how-it-works', 'cost', 'alone', 'diet']),
+    // filled in lib/content.ts with the questions marked `onHome` in info.ts
+    items: [],
     more: { label: 'All questions', href: '/info' },
   },
 };

@@ -1,11 +1,9 @@
 import type { Cta, FaqItem, Seo } from './types';
 import { site } from './site';
 
-const { arrival } = site.service;
-
 /**
- * The info page: every question, by topic. The home page shows a few of them (picked by id in
- * home.ts), so each answer is written once. Prices in answers are {tokens} filled from
+ * The info page: every question, by topic. The home page shows the ones marked `onHome`, in this
+ * order, so each answer is written once. Prices in answers are {tokens} filled from
  * site.pricing (src/lib/faq.ts). Not in the menu or footer: reached from the home page's questions.
  */
 export interface InfoContent {
@@ -29,9 +27,9 @@ export const info: InfoContent = {
       id: 'the-evening',
       title: 'The evening',
       items: [
-        { id: 'what-is-dao', question: 'What is Dao?', answer: 'A sixteen-seat chef’s table in Thong Sala, Koh Phangan, led by Nir Mesika. One communal table, one arrival time, one fixed multi-course menu. Thai produce, Israeli and Moroccan cooking.' },
-        { id: 'how-it-works', question: 'How does the evening work?', answer: `Everyone arrives at ${arrival} and sits together at the one table. Nir introduces the evening, then the courses are walked out one at a time. It lasts about three hours and nobody is hurried out.` },
-        { id: 'alone', question: 'Can I come alone?', answer: 'Yes, and many do. Singles, pairs and groups sit together at the one table, and the seating is arranged so nobody is at an end by themselves.' },
+        { id: 'what-is-dao', onHome: true, question: 'What is Dao?', answer: 'A sixteen-seat chef’s table in Thong Sala, Koh Phangan, led by Nir Mesika. One communal table, one arrival time, one fixed multi-course menu. Thai produce, Israeli and Moroccan cooking.' },
+        { id: 'how-it-works', onHome: true, question: 'How does the evening work?', answer: 'Everyone arrives at {arrival} and sits together at the one table. Nir introduces the evening, then the courses are walked out one at a time. It lasts about three hours and nobody is hurried out.' },
+        { id: 'alone', onHome: true, question: 'Can I come alone?', answer: 'Yes, and many do. Singles, pairs and groups sit together at the one table, and the seating is arranged so nobody is at an end by themselves.' },
         { id: 'strangers', question: 'Will I have to talk to strangers?', answer: 'You will be seated with people you have not met. The first fifteen minutes can be quiet. Then Nir comes out, introduces the evening, and the table stops being a room full of strangers. Nobody is made to perform.' },
       ],
     },
@@ -40,7 +38,7 @@ export const info: InfoContent = {
       title: 'Food and wine',
       items: [
         { id: 'menu', question: 'Can I see the menu in advance?', answer: 'No. The menu is built from what the morning found, so it is fixed only on the day. The Evening page shows a menu from a past dinner so you know the shape of it; yours will be different.' },
-        { id: 'diet', question: 'What if I do not eat meat, or have an allergy?', answer: 'Say so in the note when you book: no meat, fish only, vegetarian or an allergy. We go over it with you on WhatsApp before the night and the menu is adapted per seat, so nothing needs saying at the table.' },
+        { id: 'diet', onHome: true, question: 'What if I do not eat meat, or have an allergy?', answer: 'Say so in the note when you book: no meat, fish only, vegetarian or an allergy. We go over it with you on WhatsApp before the night and the menu is adapted per seat, so nothing needs saying at the table.' },
         { id: 'wine', question: 'Is there wine?', answer: 'We offer a curated wine pairing, as well as wine by the glass or bottle. Please note, we do not serve cocktails.' },
       ],
     },
@@ -48,7 +46,7 @@ export const info: InfoContent = {
       id: 'booking-and-paying',
       title: 'Booking and paying',
       items: [
-        { id: 'cost', question: 'How much does it cost?', answer: '{menu} per guest for the menu. The wine pairing is {pairingFour} for four glasses or {pairingFive} for five. Water and tea are included. Everything is paid on the night. For three guests or more, a card holds the seats when you book; it is charged {noShowFee} a guest only if you cancel on the day or do not come.' },
+        { id: 'cost', onHome: true, question: 'How much does it cost?', answer: '{menu} per guest for the menu. The wine pairing is {pairingFour} for four glasses or {pairingFive} for five. Water and tea are included. Everything is paid on the night. For three guests or more, a card holds the seats when you book; it is charged {noShowFee} a guest only if you cancel on the day or do not come.' },
         { id: 'how-to-book', question: 'How does booking work?', answer: 'Choose a night and the number of seats on the Reserve page and send the request. We confirm it with you on WhatsApp, where we also go over menus, dietary needs and any occasion. For three guests or more, a card is saved to hold the seats; nothing is charged.' },
         { id: 'nights', question: 'Which nights are you open?', answer: 'Monday to Thursday, and Saturday. Closed on Friday and Sunday.' },
         { id: 'full', question: 'What if the night I want is full?', answer: 'Join the waitlist for that night on the Reserve page. If seats open up, we message the waitlist on WhatsApp, in order.' },
@@ -73,10 +71,3 @@ export const info: InfoContent = {
   },
 };
 
-/** Questions by id, for pages that show a few of them. */
-export const infoQuestions = (ids: string[]): FaqItem[] =>
-  ids.map((id) => {
-    const item = info.topics.flatMap((t) => t.items).find((q) => q.id === id);
-    if (!item) throw new Error(`No info question with id "${id}"`);
-    return item;
-  });
