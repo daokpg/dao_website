@@ -35,7 +35,7 @@ const exists = (file) => stat(file).then((s) => s.size > 0, () => false);
 const fail = (message) => { console.error(`\n[cms] ${message}\n`); process.exit(1); };
 
 // ---- fetch
-const query = `{"docs": *[_id in $ids], "assets": *[_type == "sanity.imageAsset"]{_id, url, originalFilename, extension, size, "width": metadata.dimensions.width}}`;
+const query = `{"docs": *[_id in $ids], "assets": *[_type == "sanity.imageAsset"]{_id, url, originalFilename, extension, size, "width": metadata.dimensions.width, "height": metadata.dimensions.height}}`;
 let data;
 try {
   const res = await fetch(`${API}?query=${encodeURIComponent(query)}&$ids=${encodeURIComponent(JSON.stringify(DOCS))}&perspective=published`);
@@ -60,14 +60,20 @@ const slug = (name) => name.toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[
 function image(node, where) {
   const asset = assets[node.asset._ref];
   if (!asset) fail(`${where}: its photograph is missing from Sanity. Choose it again in the Studio.`);
-  const src = `/assets/cms/${slug(asset.originalFilename ?? 'photo')}-${asset._id.split('-')[1].slice(0, 8)}.jpg`;
-  used.set(src, asset);
-  const { asset: _a, hotspot, crop: _c, alt, _type, ...rest } = node;
+  const { asset: _a, hotspot, crop, alt, _type, ...rest } = node;
+  // a crop set in the Studio ("Edit hotspot and crop") is cut out of the photograph here, in pixels
+  const c = { left: crop?.left ?? 0, top: crop?.top ?? 0, right: crop?.right ?? 0, bottom: crop?.bottom ?? 0 };
+  const cropped = c.left + c.top + c.right + c.bottom > 0.001;
+  const rect = cropped && [Math.round(c.left * asset.width), Math.round(c.top * asset.height), Math.round((1 - c.left - c.right) * asset.width), Math.round((1 - c.top - c.bottom) * asset.height)];
+  // the file's name carries the photograph's id and its crop, so a changed one gets a new address
+  const src = `/assets/cms/${slug(asset.originalFilename ?? 'photo')}-${asset._id.split('-')[1].slice(0, 8)}${rect ? `-${rect.join('-')}` : ''}.jpg`;
+  used.set(src, { ...asset, rect, width: rect ? rect[2] : asset.width });
+  // the hotspot's centre is what must stay in view: the site's object-position, measured inside the crop
+  const within = (at, from, to) => Math.round(Math.min(1, Math.max(0, (at - from) / (1 - from - to))) * 100);
   return {
     src,
     alt: alt ?? '',
-    // the hotspot's centre is what must stay in view: the site's object-position
-    ...(hotspot ? { position: `${Math.round(hotspot.x * 100)}% ${Math.round(hotspot.y * 100)}%` } : {}),
+    ...(hotspot ? { position: `${within(hotspot.x, c.left, c.right)}% ${within(hotspot.y, c.top, c.bottom)}%` } : {}),
     ...rest,
   };
 }
@@ -80,6 +86,8 @@ function shape(node, where) {
     const out = {};
     for (const [key, value] of Object.entries(node)) {
       if (key.startsWith('_') || value === null) continue;
+      // a course with no glass is saved as 0 in the Studio; the site wants the field absent
+      if (key === 'glass' && value === 0) continue;
       out[key] = shape(value, `${where}.${key}`);
     }
     return out;
@@ -120,15 +128,16 @@ const keep = new Set();
 async function photo([src, asset]) {
   const file = path.join('public', src);
   const width = Math.min(asset.width, MAX_WIDTH);
-  const untouched = /^jpe?g$/i.test(asset.extension) && asset.width <= MAX_WIDTH;
-  const size = await download(untouched ? asset.url : `${asset.url}?fm=jpg&q=88&w=${width}&fit=max`, file);
+  const from = `${asset.url}?${asset.rect ? `rect=${asset.rect.join(',')}&` : ''}`;
+  const untouched = !asset.rect && /^jpe?g$/i.test(asset.extension) && asset.width <= MAX_WIDTH;
+  const size = await download(untouched ? asset.url : `${from}fm=jpg&q=88&w=${width}&fit=max`, file);
   keep.add(path.basename(file));
   // one within 10% of the small width gets a copy at its own width only; never upscaled
   const wanted = width <= WIDTHS[0] * 1.1 ? [width] : [WIDTHS[0], Math.min(WIDTHS[1], width)];
   const webp = [];
   for (const w of wanted) {
     const copy = file.replace(/\.jpg$/, `-${w}.webp`);
-    const weight = await download(`${asset.url}?fm=webp&q=85&w=${w}&fit=max`, copy);
+    const weight = await download(`${from}fm=webp&q=85&w=${w}&fit=max`, copy);
     if (w === width && weight >= size * KEEP_FULL) { await rm(copy); continue; } // the JPEG serves that width
     webp.push(w);
     keep.add(path.basename(copy));

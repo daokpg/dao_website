@@ -58,11 +58,12 @@ changes go through git as before.
 ## Photographs
 
 An editor uploads a photograph and sets its hotspot: the circle marks what must stay in view, and
-becomes the photograph's `object-position` on the site. The pull downloads each photograph as a
+becomes the photograph's `object-position` on the site. A crop set there is cut out of the
+photograph when it is downloaded. The pull downloads each photograph as a
 JPEG (no wider than 2400px) with WebP copies at 800 and 1600px, the same widths
 `scripts/photo-variants.mjs` makes for the local ones, and lists them in `src/lib/cms-photos.json`
-for `ui/Picture.astro`. File names carry the start of the photograph's id, so a replaced
-photograph gets a new address and no browser keeps the old one.
+for `ui/Picture.astro`. File names carry the start of the photograph's id and its crop, so a
+replaced or re-cropped photograph gets a new address and no browser keeps the old one.
 
 ## Run it
 
@@ -78,7 +79,8 @@ Without a connection, `npm run dev` keeps the copy from the last pull.
 ## Add a field
 
 1. Add it to the document in `studio/schema/` with the builders in `studio/schema/fields.ts`
-   (`line`, `para`, `photo`, `list`…). Name it as the content type names it.
+   (`line`, `para`, `photo`, `list`…). Name it as the content type names it, and give it the
+   `group` of the tab it belongs to.
 2. Add it to the page's interface and its file in `src/content/`, with a starting value.
 3. Read it in the component, from the getter in `src/lib/content.ts`. Nothing else is needed: the
    pull and the join carry any field whose name matches.

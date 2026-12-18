@@ -7,16 +7,26 @@ export const home = defineType({
   title: 'Home',
   type: 'document',
   icon: HomeIcon,
+  groups: [
+    { name: 'opening', title: 'Opening', default: true },
+    { name: 'day', title: 'The day' },
+    { name: 'evening', title: 'The evening' },
+    { name: 'table', title: 'Table' },
+    { name: 'price', title: 'Price' },
+    { name: 'nir', title: 'Nir' },
+    { name: 'questions', title: 'FAQ' },
+    { name: 'search', title: 'Search' },
+  ],
   fields: [
     group('hero', 'Opening, over the film', [
       lines('lines', 'Headline', { description: 'Each entry is one line of the headline.', min: 1, max: 3 }),
       line('corner', 'Small line in the corner', { description: '{arrival} is replaced by the arrival time from Settings.' }),
-    ], { open: true }),
-    para('intro', 'First paragraph', { rows: 4, max: 260 }),
+    ], { group: 'opening' }),
+    para('intro', 'First paragraph', { rows: 4, max: 260, group: 'opening' }),
     list('duo', 'The two photographs under it', 'Photograph', [
       photo('image', 'Photograph'),
       line('caption', 'Caption'),
-    ], { min: 2, max: 2, preview: { title: 'caption', media: 'image' } }),
+    ], { min: 2, max: 2, preview: { title: 'caption', media: 'image' }, group: 'opening' }),
     group('journey', 'The day before dinner', [
       list('moments', 'Moments, morning to night', 'Moment', [
         clock('time', 'Time'),
@@ -29,7 +39,7 @@ export const home = defineType({
           }),
         ], { min: 1, max: 2, preview: { title: 'image.alt', media: 'image' } }),
       ], { min: 2, preview: { title: 'label', subtitle: 'time', media: 'image' }, description: 'The last moment ends on the photograph of the next section.' }),
-    ]),
+    ], { group: 'day' }),
     group('evening', 'The evening in four facts', [
       photo('image', 'Photograph behind the rows', { decorative: true }),
       list('rows', 'Rows', 'Fact', [
@@ -38,28 +48,28 @@ export const home = defineType({
         line('text', 'Sentence', { max: 80 }),
         photo('image', 'Photograph shown on hover', { decorative: true }),
       ], { preview: { title: 'label', subtitle: 'figure', media: 'image' } }),
-    ]),
+    ], { group: 'evening' }),
     group('sharedTable', 'The shared table', [
       photo('image', 'Photograph'),
       para('text', 'Text'),
       line('corner', 'Small line in the corner'),
-    ]),
+    ], { group: 'table' }),
     group('price', 'Price', [
       line('note', 'Line under the price', { description: 'The price itself is in Settings.' }),
-      group('pairingLabels', 'Wine pairing labels', [line('four', 'Four glasses'), line('five', 'Five glasses')], { open: true }),
+      group('pairingLabels', 'Wine pairing labels', [line('four', 'Four glasses'), line('five', 'Five glasses')], { columns: 2 }),
       para('details', 'Small print', { rows: 5 }),
-    ]),
+    ], { group: 'price' }),
     group('nir', 'Nir', [
       line('name', 'Name'),
       photo('image', 'Photograph'),
       para('text', 'Text'),
-      group('cta', 'Link to the story', [line('label', 'Words on the link')], { open: true }),
-    ]),
+      group('cta', 'Link to the story', [line('label', 'Words on the link')]),
+    ], { group: 'nir' }),
     group('faq', 'Questions', [
       line('heading', 'Heading'),
-      group('more', 'Link to all questions', [line('label', 'Words on the link')], { open: true }),
-    ], { description: 'Which questions show here is chosen on the FAQ document: "Show on the home page".' }),
-    seo(),
+      group('more', 'Link to all questions', [line('label', 'Words on the link')]),
+    ], { description: 'Which questions show here is chosen on the FAQ document: "Show on the home page".', group: 'questions' }),
+    seo('search'),
   ],
   preview: { prepare: () => ({ title: 'Home' }) },
 });

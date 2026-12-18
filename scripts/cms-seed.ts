@@ -55,7 +55,7 @@ async function image(i: Image, extra: Record<string, unknown> = {}) {
     _type: 'image',
     asset: { _type: 'reference', _ref: await upload(i.src) },
     hotspot: { _type: 'sanity.imageHotspot', x, y, width: 0.3, height: 0.3 },
-    alt: i.alt,
+    ...(i.alt ? { alt: i.alt } : {}),
     ...extra,
   };
 }
