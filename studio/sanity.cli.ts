@@ -4,5 +4,5 @@ import { defineCliConfig } from 'sanity/cli';
 export default defineCliConfig({
   api: { projectId: 'ni545mbc', dataset: 'production' },
   studioHost: 'dao-kpg',
-  deployment: { autoUpdates: true },
+  deployment: { autoUpdates: true, appId: 'u8aowzahvmn053e02z99x1ae' },
 });

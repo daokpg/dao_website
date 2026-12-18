@@ -54,7 +54,15 @@ export const evening = defineType({
       group('choices', 'The two choices', [line('meat', 'Meat and fish'), line('fish', 'Fish only')], { columns: 2 }),
       list('courses', 'Courses of the example menu', 'Course', [
         line('name', 'Name'),
-        para('description', 'Description, the same for everyone', { rows: 2, optional: true, description: 'Fill this in, or the two below when the course changes with the choice.' }),
+        defineField({
+          name: 'description', title: 'Description, the same for everyone', type: 'text', rows: 2,
+          description: 'Fill this in, or the two below when the course changes with the choice.',
+          // a course says what it is one way or the other
+          validation: (rule) => rule.custom((value, context) => {
+            const course = context.parent as { meat?: string; fish?: string } | undefined;
+            return value || (course?.meat && course?.fish) ? true : 'Write a description, or both the meat and the fish versions.';
+          }),
+        }),
         para('meat', 'For meat and fish', { rows: 2, optional: true }),
         para('fish', 'For fish only', { rows: 2, optional: true }),
         defineField({
